@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ジュゲラブ</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#ffd6e7;
+font-family:sans-serif;
+overflow:hidden;
+}
+
+#game{
+position:relative;
+width:100vw;
+height:100vh;
+background:linear-gradient(#8fd3ff,#ffd6e7);
+}
+
+#bg{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+#chara{
+position:absolute;
+bottom:120px;
+left:50%;
+transform:translateX(-50%);
+height:70%;
+}
+
+#textbox{
+position:absolute;
+left:5%;
+bottom:20px;
+width:90%;
+height:170px;
+background:white;
+border-radius:20px;
+padding:20px;
+}
+
+#name{
+font-size:28px;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+#text{
+font-size:22px;
+line-height:1.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="game">
+
+<img id="bg">
+
+<img id="chara">
+
+<div id="textbox">
+
+<div id="name">
+コンドウ
+</div>
+
+<div id="text">
+読み込み中...
+</div>
+
+</div>
+
+</div>
+
+<script>
+const bg=document.getElementById("bg");
+const chara=document.getElementById("chara");
+const text=document.getElementById("text");
+
+const story=[
+
+{
+bg:"images/bg.jpg",
+chara:"images/1.jpg",
+name:"コンドウ",
+text:"はじめまして！今日は来てくれてありがとう！"
+},
+
+{
+bg:"images/bg.jpg",
+chara:"images/2.jpg",
+name:"コンドウ",
+text:"今日は君とたくさん話したいな。"
+},
+
+{
+bg:"images/bg.jpg",
+chara:"images/3.jpg",
+name:"コンドウ",
+text:"これから僕たちのジュゲラブが始まる！"
+},
+
+{
+bg:"images/bg.jpg",
+chara:"images/4.jpg",
+name:"コンドウ",
+text:"最後まで楽しんでいってね！"
+}
+
+];
+
+let page=0;
+
+function draw(){
+
+bg.src=story[page].bg;
+chara.src=story[page].chara;
+
+document.getElementById("name").innerText=
+story[page].name;
+
+text.innerText=
+story[page].text;
+
+}
+
+draw();
+
+document.body.onclick=()=>{
+
+page++;
+
+if(page>=story.length){
+
+page=0;
+
+}
+
+draw();
+
+};
+</script>
+
+</body>
+</html>
